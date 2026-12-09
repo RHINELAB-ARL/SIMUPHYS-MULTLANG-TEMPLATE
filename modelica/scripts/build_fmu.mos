@@ -1,0 +1,21 @@
+// Official OpenModelica script to check and export CoupledThermoMechanical as FMI 2.0 ME+CS FMU
+loadModel(Modelica);
+getErrorString();
+
+loadFile("package.mo");
+loadFile("Interfaces/package.mo");
+loadFile("Components/DampedOscillator.mo");
+loadFile("Components/LumpedThermalNode.mo");
+loadFile("Systems/CoupledThermoMechanical.mo");
+getErrorString();
+
+checkModel(PhysSim.Systems.CoupledThermoMechanical);
+getErrorString();
+
+buildModelFMU(
+  PhysSim.Systems.CoupledThermoMechanical,
+  version="2.0",
+  fmuType="me_cs",
+  fileNamePrefix="CoupledThermoMechanical"
+);
+getErrorString();
